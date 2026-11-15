@@ -16,6 +16,7 @@ module Lego (
   render,
   Block (..),
   plotTree,
+  gPlotBlock,
 ) where
 
 import Data.Functor.Foldable
