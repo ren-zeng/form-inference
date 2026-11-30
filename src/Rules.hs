@@ -1,3 +1,4 @@
+{-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DeriveTraversable #-}
@@ -32,15 +33,23 @@ module Rules (
 
 -- prettyInferenceRule,
 
+import Control.Monad.State
+import Data.Data hiding (TypeRep, typeRep, typeRepTyCon)
 import Data.Fix (Fix (..), hoistFix)
 import Data.Functor.Compose (Compose (..))
 import Data.Functor.Foldable
 import Data.Functor.Foldable.TH
 import Data.Kind
+import Data.SCargot.Repr (SExpr, WellFormedSExpr (WFSAtom, WFSList))
+import Data.Text (Text)
+import qualified Data.Text as T
 import GHC.Generics
 import Prettyprinter
+import Type.Reflection
 import Vary (Vary, (:|))
+import Formatting
 import qualified Vary
+import Data.Tree (Tree)
 
 data MetaVar = MetaVar String
   deriving (Show)
@@ -157,8 +166,8 @@ instance (Pretty a) => PrettyAlg (ExprF a) where
 -- rule1 :: InferenceRule (Extended (ExprF Int))
 rule1 :: forall xs. (Extended (ExprF Int) :| xs) => InferenceRule (Vary xs)
 rule1 = Implies 3 $ \[x, y, z] ->
-  ( [HasTerm $ Vary.from @(Extended (ExprF Int)) @xs  $ Plus' (Var' x) (Plus' (Var' y) (Var' z))]
-  , [IntroTerm $ Vary.from  @(Extended (ExprF Int)) @xs  $ Plus' (Plus' (Var' x) (Var' y)) (Var' z)]
+  ( [HasTerm $ Vary.from @(Extended (ExprF Int)) @xs $ Plus' (Var' x) (Plus' (Var' y) (Var' z))]
+  , [IntroTerm $ Vary.from @(Extended (ExprF Int)) @xs $ Plus' (Plus' (Var' x) (Var' y)) (Var' z)]
   )
 
 testPretty =
@@ -170,7 +179,7 @@ instance (PrettyAlg f, Functor f) => Pretty (Extended f) where
 
 -- instance All Pretty xs => Pretty (Vary xs) where
 
--- testSingleType = prettyInferenceRule rule1  
+-- testSingleType = prettyInferenceRule rule1
 
 -- >>> testSingleType
 -- (?0 + (?1 + ?2))
@@ -190,3 +199,4 @@ pattern Lit' x = Fix (Embed (LitF x))
 -- pattern Times' x y = Fix (Embed (TimesF x y))
 
 -- -- testMultiTypes = undefined
+

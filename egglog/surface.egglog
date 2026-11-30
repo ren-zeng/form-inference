@@ -1,0 +1,14 @@
+
+
+
+(datatype Surface 
+    (Rest)
+    (Note i64)
+    (Then Surface Surface)
+    (While Surface Surface)
+)
+
+
+(let $ex (Then (Event 1) (While (Event 2) (Event 3))))
+(let $ex1 (While (Event 1) (Then (Event 3) (Event 2))))
+(let $ex1 (While (Event 1) (Then (Event 3) (Event 2))))

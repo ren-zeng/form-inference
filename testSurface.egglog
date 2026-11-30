@@ -1,0 +1,34 @@
+(datatype*
+  (Surface<Op><i64>
+    (Rest)
+    (Note
+      i64)
+    (Then
+      Surface<Op><i64>
+      Surface<Op><i64>)
+    (While
+      Surface<Op><i64>
+      Surface<Op><i64>)
+    (Transform
+      Op
+      Surface<Op><i64>)
+    (ModifyAt
+      i64
+      Op))
+  (Op
+    (Transpose
+      i64)
+    (DiaTranspose
+      i64
+      Key))
+  (Key
+    (MkKey
+      String
+      String)))
+
+(datatype List
+  ([])
+  (: i64 List)
+)
+
+(extract (: 3 ([])))
