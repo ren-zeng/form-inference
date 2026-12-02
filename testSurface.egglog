@@ -25,10 +25,3 @@
     (MkKey
       String
       String)))
-
-(datatype List
-  ([])
-  (: i64 List)
-)
-
-(extract (: 3 ([])))

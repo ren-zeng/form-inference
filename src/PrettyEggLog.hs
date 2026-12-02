@@ -11,7 +11,7 @@ module PrettyEggLog (
   prettyTerm,
   prettyDeclaration,
   myParser,
-  test,
+  prettyEgglogFile
 ) where
 
 import Data.SCargot.Parse
@@ -183,10 +183,14 @@ grouppedDeclarations xs =
         declarationTag
         xs
 
-test = do
-  source <- T.pack <$> readFile "egglog/form.egglog"
+
+prettyEgglogFile inPath outPath = do 
+  source <- T.pack <$> readFile inPath
   let Right expressions = fmap parseExpr <$> fromEggLogSource source
   let prettyDoc = seperatedBy (vsep $ replicate 3 line) $ grouppedDeclarations expressions
-  writeFile "testPrettyProgram.txt" $ show prettyDoc
+  writeFile outPath $ show prettyDoc
+  return expressions
 
--- return expressions
+test = prettyEgglogFile "egglog/form.egglog" "testPrettyProgram.txt"
+
+-- >>> test
